@@ -8,6 +8,8 @@ services:
   agent-wechat:
     image: agent-wechat:amd64
     container_name: agent-wechat
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
     security_opt:
       - seccomp=unconfined
     cap_add:
