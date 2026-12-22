@@ -1,5 +1,11 @@
 # @agent-wechat/rust-crates
 
+## 4.13.1
+
+### Patch Changes
+
+- [#1366](https://github.com/thisnick/agent-wechat/pull/1366) [`6766632`](https://github.com/thisnick/agent-wechat/commit/67666328ba6207c4b719c1d4bb0a10569abad622) Thanks [@thisnick](https://github.com/thisnick)! - Fall back to atomic POSIX directory `rename` on Linux when `renameat2(RENAME_EXCHANGE)` is unsupported by the kernel or filesystem (such as btrfs on kernels older than 4.7, including Synology DSM 7), allowing fresh managed profile creation to succeed instead of failing into `profileRecoveryPending`. Thanks to @MingqianLi-Pitt.
+
 ## 4.13.0
 
 ### Minor Changes
