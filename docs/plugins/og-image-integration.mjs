@@ -17,9 +17,24 @@ function findFont(candidates) {
   return null;
 }
 
-const fontRegular = findFont(["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"]);
-const fontBold = findFont(["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"]);
-const fontMono = findFont(["/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "/System/Library/Fonts/Supplemental/Courier New.ttf"]);
+const fontRegular = findFont([
+  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
+  "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+  "/System/Library/Fonts/Supplemental/Arial.ttf",
+]);
+const fontBold = findFont([
+  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+  "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf",
+  "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+  "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+]);
+const fontMono = findFont([
+  "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+  "/usr/share/fonts/dejavu-sans-mono-fonts/DejaVuSansMono.ttf",
+  "/usr/share/fonts/dejavu/DejaVuSansMono.ttf",
+  "/System/Library/Fonts/Supplemental/Courier New.ttf",
+]);
 // Chinese, Japanese and Korean titles need a CJK font. Linux packages ship these as
 // collections (.ttc), which satori cannot read, so one face is extracted below.
 const fontCJKFile = findFont([

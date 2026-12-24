@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Standalone native runtime: no official client, desktop, X11, VNC or ptrace tools.
 # Build on a native x64 or ARM64 worker (CI runs each architecture separately).
-FROM rust:1.93.1-bookworm AS chef
+FROM docker.1ms.run/rust:1.93.1-bookworm AS chef
 RUN cargo install cargo-chef --version 0.1.77 --locked
 RUN apt-get update && apt-get install -y --no-install-recommends cmake \
     && rm -rf /var/lib/apt/lists/*
@@ -31,7 +31,7 @@ COPY --from=builder /build/rustc-version /build/rustc-version
 # docker create requires a command; this extraction image is never started.
 CMD ["/build/target/release/wx"]
 
-FROM debian:bookworm-slim AS runtime-base
+FROM docker.1ms.run/debian:bookworm-slim AS runtime-base
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates tini ffmpeg libpulse0 \
     && rm -rf /var/lib/apt/lists/* \
